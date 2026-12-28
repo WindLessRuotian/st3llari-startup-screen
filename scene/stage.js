@@ -161,9 +161,11 @@ globalThis.StarStartup = options => {
   function draw() {
     const { act, t } = S
     if (act >= 5) return
-    view.style.opacity = 1; view.style.transform = `translate(${-S.x * 2}px,${-S.y * 2}px) scale(1.015)`
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.save()
     const jolt = calm ? 0 : act === 2 ? Math.min(1, t) * 5 : S.shake * 14
+    // 驾驶舱跟着抖：幅度比窗外小，慢半拍，还带一点歪斜。抖得越猛放得越大，免得画面边缘露出来
+    const sway = jolt * .65, tilt = Math.sin(S.time * 47) * sway * .0004
+    view.style.opacity = 1; view.style.transform = `translate(${-S.x * 2 + Math.sin(S.time * 61 - .7) * sway}px,${-S.y * 2 + Math.cos(S.time * 53 - .7) * sway}px) rotate(${tilt}rad) scale(${1.015 + sway * (2 / H + .0004 * W / H)})`
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.save()
     ctx.translate(W / 2 + Math.sin(S.time * 61) * jolt, H / 2 + Math.cos(S.time * 53) * jolt); ctx.save(); ctx.rotate(S.roll); ctx.scale(1.04, 1.04); ctx.translate(-W / 2, -H / 2)
     bg.style.opacity = 1; bg.style.transform = `translate(${-S.x * 9}px,${-S.y * 9}px) rotate(${S.roll}rad) scale(1.22)`
     if (act === 1) { back('stars', S.time); flying(1) }
