@@ -979,6 +979,23 @@
 }
 
 /* 无障碍：尊重系统"减少动态效果" */
+/* ── 深色：底色和群星深色界面一致，收场时接得上 ─────────────────────────── */
+#star-authorize.dsu-dark { --dsu-bg: #0f0f11; --dsu-bg-2: #18181b; --dsu-glitch-b: #6db4f0 !important; }
+/* 深底浅字：重影换成加色；欢迎语那块是浅底深字，正好反过来 */
+.dsu-dark .dsu-glitch[data-text]::before,
+.dsu-dark .dsu-glitch[data-text]::after { mix-blend-mode: screen; }
+.dsu-dark .dsu-glitch.dsu-glitch-box::before,
+.dsu-dark .dsu-glitch.dsu-glitch-box::after { mix-blend-mode: multiply; }
+/* 闪光收着点，深色下不刺眼 */
+.dsu-dark .dsu-flash { background: rgba(150, 205, 255, 0.3); }
+#star-authorize.dsu-dark .dsu-bloom {
+  margin: -64vmax 0 0 -64vmax;   /* 开头的清零规则会盖掉居中，这里补回来 */
+  background: radial-gradient(circle, rgba(170, 215, 255, 0.5) 0%, rgba(130, 190, 250, 0.34) 22%, rgba(90, 150, 220, 0.16) 44%, rgba(70, 120, 190, 0.05) 62%, rgba(70, 120, 190, 0) 78%);
+}
+.dsu-dark .dsu-streak { opacity: 0; background: linear-gradient(90deg, rgba(150, 205, 255, 0) 0%, rgba(150, 205, 255, 0.3) 34%, rgba(215, 238, 255, 0.85) 50%, rgba(150, 205, 255, 0.3) 66%, rgba(150, 205, 255, 0) 100%); }
+#star-authorize.dsu-dark.dsu-peak .dsu-w1,
+#star-authorize.dsu-dark.dsu-peak .dsu-w4 { text-shadow: 0 0 16px rgba(109, 180, 240, 0.6); }
+
 @media (prefers-reduced-motion: reduce) {
   #star-authorize .dsu-ret-rot-a,
   #star-authorize .dsu-ret-rot-b { animation: none; }

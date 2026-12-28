@@ -126,9 +126,13 @@
     return svg
   }
 
-  var root = el('div', C.theme === 'dark' ? 'dsu-dark' : '')
+  var root = el('div', '')
   root.id = 'star-authorize'
   ;(C.parent || document.body).appendChild(root)
+  /* 跟着群星的深浅色走；播到一半切换也会马上变 */
+  function follow() { root.classList.toggle('dsu-dark', document.body.hasAttribute('data-ds-dark-theme')) }
+  var theme = new MutationObserver(follow)
+  theme.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme'] }); follow()
   root.style.setProperty('--dsu-accent', C.accent)
   root.style.setProperty('--dsu-glitch-a', C.glitchA)
   root.style.setProperty('--dsu-glitch-b', C.glitchB)
@@ -716,7 +720,7 @@
   ui.skip.addEventListener('click', function (e) { e.stopPropagation(); requestSkip() })
   if (C.allowSkip) (C.keys || document).addEventListener('keydown', onEscape)
   function dispose() {
-    disposed = finished = true; disarmStall(); releaseAll(); stopHex(); voice.stop(); clearInterval(clockTimer)
+    theme.disconnect(); disposed = finished = true; disarmStall(); releaseAll(); stopHex(); voice.stop(); clearInterval(clockTimer)
     ;(C.keys || document).removeEventListener('keydown', onEscape); root.remove(); if (current === api) current = null
   }
   var api = { skip: requestSkip, dispose: dispose, root: root }
