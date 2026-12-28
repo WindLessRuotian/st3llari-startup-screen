@@ -39,7 +39,7 @@ https://github.com/WindLessRuotian/st3llari-startup-screen
 
 ## 台词和声音
 
-仓库里只有音效，没有台词。想要台词，先把仓库下载到本机，用文件夹路径安装，再把录音放进 `assets/sounds`，支持 ogg、mp3、wav，放好后重启群星。缺哪句都不影响播放。
+想换成自己的声音，先把仓库下载到本机，用文件夹路径安装，再替换 `assets/sounds` 里的同名文件，支持 ogg、mp3、wav，换好后重启群星。同一个名字只留一个文件；缺哪句都不影响播放。
 
 | 文件名 | 什么时候念 |
 |---|---|
@@ -49,7 +49,7 @@ https://github.com/WindLessRuotian/st3llari-startup-screen
 | `line-1` 到 `line-5` | 身份确认的各个步骤 |
 | `line-6` | 最后的欢迎语 |
 
-同一个文件夹里的其他文件是音效，换成同名文件就能替换。同一个名字只留一个文件。
+同一个文件夹里的其他文件是音效，也可以这样换。
 
 ## 文件夹里有什么
 
@@ -60,6 +60,7 @@ https://github.com/WindLessRuotian/st3llari-startup-screen
 
 ## 来源和许可
 
-- 授权画面（`scene/authorize.js`、`scene/authorize.css`）改编自 [dsh-startup-screen](https://github.com/6shenhonghong9/dsh-startup-screen)，作者沈宏宏，MIT 许可，原文见 `LICENSE`。改动：文字和标识换成群星的，去掉了黑幕、玻璃效果、原版声音和改窗口按钮的部分。没有使用原版的声音素材。
+- 授权画面（`scene/authorize.js`、`scene/authorize.css`）改编自 [dsh-startup-screen](https://github.com/6shenhonghong9/dsh-startup-screen)，作者沈宏宏，MIT 许可，原文见 `LICENSE`。改动：文字和标识换成群星的，去掉了黑幕、玻璃效果、原版声音和改窗口按钮的部分。没有直接使用原版的声音文件。
 - 其余代码是为群星写的，同样按 MIT 许可提供。
+- 九句台词（`fly`、`jump`、`base`、`line-1` 到 `line-6`）是群星作者用 GPT-SoVITS 推理生成的 AI 语音，不是真人录音。参考音频是 dsh-startup-screen 里作者自制的欢迎语；原项目没有写明那段音频的授权，并声明不授权商业用途。所以这九个文件**不在 MIT 许可范围内，请勿商用**；要另作他用，请换成自己的声音，或删掉它们。
 - 音效、星球和陨石由代码生成。驾驶舱、虫洞底图和巨构视频是群星作者用 AI 工具制作的。
