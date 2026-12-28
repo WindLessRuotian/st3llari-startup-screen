@@ -1,0 +1,6 @@
+# 台词的参考录音没有授权，只留在本机
+assets/sounds/fly.*
+assets/sounds/jump.*
+assets/sounds/base.*
+assets/sounds/line-*
+node_modules/

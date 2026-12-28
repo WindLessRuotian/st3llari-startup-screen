@@ -1,0 +1,25 @@
+{
+  "name": "st3llari-startup-screen",
+  "version": "1.0.0",
+  "description": "群星的开屏动画：驾驶机甲穿过陨石带和虫洞，进入星枢基地",
+  "private": true,
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/WindLessRuotian/st3llari-startup-screen.git" },
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "scene", "assets", "locale", "icon.svg", "cordis.patch.yml", "README.md", "LICENSE"],
+  "engines": { "st3llari": ">=0.1.0" },
+  "peerDependencies": { "@st3llari/schemastery": "*" },
+  "st3llari": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "inject": ["@st3llari/client-ui-settings", "@st3llari/client-ui-plugin-manager"] }
+  }
+}
